@@ -1,4 +1,4 @@
-# Coy Discover
+# Coy Discover 1
 
 A privacy-first, swipe-based dating app. You swipe on people, and **nobody ever finds out who liked them until the like is mutual**.
 
