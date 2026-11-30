@@ -1,0 +1,36 @@
+export const SWIPE_ACTIONS = {
+  LIKE: 'LIKE',
+  PASS: 'PASS',
+} as const;
+
+export const API_PREFIX = '/api/v1';
+
+export const DEFAULT_DEMO_USER_ID = 'demo-user-001';
+
+export const DEFAULT_FEED_LIMIT = 20;
+export const MAX_FEED_LIMIT = 50;
+
+export const MIN_AGE = 18;
+export const MAX_AGE = 99;
+export const MAX_MESSAGE_LENGTH = 1000;
+export const MAX_BIO_LENGTH = 300;
+export const MAX_INTERESTS = 8;
+
+export const REPORT_REASONS = [
+  'SPAM',
+  'FAKE_PROFILE',
+  'INAPPROPRIATE',
+  'HARASSMENT',
+  'OTHER',
+] as const;
+
+export const ERROR_CODES = {
+  VALIDATION_ERROR: 'VALIDATION_ERROR',
+  NOT_FOUND: 'NOT_FOUND',
+  DUPLICATE_SWIPE: 'DUPLICATE_SWIPE',
+  SELF_SWIPE_FORBIDDEN: 'SELF_SWIPE_FORBIDDEN',
+  SELF_ACTION_FORBIDDEN: 'SELF_ACTION_FORBIDDEN',
+  RATE_LIMIT_EXCEEDED: 'RATE_LIMIT_EXCEEDED',
+  DATABASE_ERROR: 'DATABASE_ERROR',
+  INTERNAL_SERVER_ERROR: 'INTERNAL_SERVER_ERROR',
+} as const;

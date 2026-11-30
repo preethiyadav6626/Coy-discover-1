@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" width="480" height="600" role="img" aria-label="Ruby portrait">
+  <defs>
+    <linearGradient id="bg-31" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCE7F3" />
+      <stop offset="55%" stop-color="#F472B6" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#DB2777" stop-opacity="0.55" />
+    </linearGradient>
+    <radialGradient id="glow-31" cx="50%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="480" height="600" fill="url(#bg-31)" />
+  <circle cx="240" cy="220" r="210" fill="url(#glow-31)" />
+  <circle cx="193" cy="137" r="38" fill="#FFFFFF" fill-opacity="0.22" />
+  <circle cx="403" cy="229" r="22" fill="#FFFFFF" fill-opacity="0.25" />
+
+  
+
+  <!-- Shoulders & Outfit -->
+  <path d="M90 600 C95 455, 165 410, 240 410 C315 410, 385 455, 390 600 Z" fill="#E11D48" />
+  <path d="M205 412 Q240 448 275 412 L262 460 Q240 475 218 460 Z" fill="#FFFFFF" fill-opacity="0.22" />
+
+  <!-- Neck -->
+  <rect x="214" y="346" width="52" height="74" rx="22" fill="#F2C19B" />
+
+  <!-- Ears -->
+  <circle cx="152" cy="256" r="18" fill="#F2C19B" />
+  <circle cx="328" cy="256" r="18" fill="#F2C19B" />
+
+  <!-- Head -->
+  <ellipse cx="240" cy="248" rx="88" ry="104" fill="#F2C19B" />
+
+  <!-- Hair Top -->
+  <path d="M150 235 C150 150, 200 124, 244 124 C295 124, 330 158, 330 232 C315 192, 286 174, 242 174 C196 174, 165 196, 150 235 Z" fill="#2D1E2F" />
+
+  <!-- Eyes & Brows -->
+  <path d="M188 228 Q204 218 220 226" stroke="#2D1E2F" stroke-width="5" stroke-linecap="round" fill="none" />
+  <path d="M260 226 Q276 218 292 228" stroke="#2D1E2F" stroke-width="5" stroke-linecap="round" fill="none" />
+  <circle cx="204" cy="248" r="7.5" fill="#1F2937" />
+  <circle cx="276" cy="248" r="7.5" fill="#1F2937" />
+  <circle cx="206" cy="245" r="2.2" fill="#FFFFFF" />
+  <circle cx="278" cy="245" r="2.2" fill="#FFFFFF" />
+
+  
+
+  <!-- Cheek blush & Smile -->
+  <ellipse cx="186" cy="274" rx="14" ry="8" fill="#FB7185" fill-opacity="0.28" />
+  <ellipse cx="294" cy="274" rx="14" ry="8" fill="#FB7185" fill-opacity="0.28" />
+  <path d="M216 296 Q240 318 264 296" stroke="#7C2D12" stroke-width="4.5" stroke-linecap="round" fill="none" />
+
+  <!-- Subtle editorial monogram -->
+  <rect x="28" y="28" width="44" height="44" rx="14" fill="#FFFFFF" fill-opacity="0.82" />
+  <text x="50" y="57" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#1F2937">R</text>
+</svg>

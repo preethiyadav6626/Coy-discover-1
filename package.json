@@ -1,0 +1,47 @@
+{
+  "name": "coy-discover",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Coy Discover — Privacy-first swipe-based dating discovery application",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "setup:env": "node scripts/setup-env.mjs",
+    "db:setup": "npm run db:generate && npm run db:migrate && npm run db:seed",
+    "build:shared": "npm run build --workspace=@coy/shared",
+    "dev": "npm run build:shared && concurrently -n api,web -c cyan,magenta \"npm run dev --workspace=@coy/api\" \"npm run dev --workspace=@coy/web\"",
+    "build": "npm run build --workspace=@coy/shared && npm run build --workspace=@coy/api && npm run build --workspace=@coy/web",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "npm run build:shared && npm run typecheck --workspace=@coy/shared && npm run typecheck --workspace=@coy/api && npm run typecheck --workspace=@coy/web",
+    "test": "npm run build:shared && npm run test --workspace=@coy/api && npm run test --workspace=@coy/web",
+    "test:api": "npm run build:shared && npm run test --workspace=@coy/api",
+    "test:web": "npm run build:shared && npm run test --workspace=@coy/web",
+    "test:e2e": "npm run test:e2e --workspace=@coy/web",
+    "db:generate": "prisma generate --schema=prisma/schema.prisma",
+    "db:migrate": "prisma migrate deploy --schema=prisma/schema.prisma",
+    "db:migrate:dev": "prisma migrate dev --schema=prisma/schema.prisma",
+    "db:seed": "tsx prisma/seed.ts",
+    "db:reset": "tsx prisma/seed.ts --reset",
+    "db:studio": "prisma studio --schema=prisma/schema.prisma"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.23.0",
+    "@prisma/client": "^6.6.0",
+    "concurrently": "^9.1.2",
+    "dotenv": "^16.5.0",
+    "eslint": "^9.23.0",
+    "prettier": "^3.5.3",
+    "prisma": "^6.6.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.29.0"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}

@@ -1,0 +1,129 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum SwipeAction {
+  LIKE
+  PASS
+}
+
+enum ReportReason {
+  SPAM
+  FAKE_PROFILE
+  INAPPROPRIATE
+  HARASSMENT
+  OTHER
+}
+
+model User {
+  id               String   @id @default(cuid())
+  name             String
+  email            String?  @unique
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  profile          Profile?
+  swipesGiven      Swipe[]  @relation("UserSwipes")
+  matchesAsUserOne Match[]  @relation("MatchUserOne")
+  matchesAsUserTwo Match[]  @relation("MatchUserTwo")
+  messagesSent     Message[] @relation("MessagesSent")
+  blocksCreated    Block[]   @relation("UserBlocks")
+  reportsCreated   Report[]  @relation("UserReports")
+}
+
+model Profile {
+  id        String   @id @default(cuid())
+  userId    String?  @unique
+  name      String
+  age       Int
+  photo     String
+  bio       String
+  city      String?
+  college   String?
+  interests String[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user           User?   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  swipesReceived Swipe[] @relation("TargetProfileSwipes")
+  blocksReceived Block[] @relation("ProfileBlocks")
+  reportsReceived Report[] @relation("ProfileReports")
+
+  @@index([createdAt])
+}
+
+model Swipe {
+  id              String      @id @default(cuid())
+  swiperId        String
+  targetProfileId String
+  action          SwipeAction
+  createdAt       DateTime    @default(now())
+
+  swiper        User    @relation("UserSwipes", fields: [swiperId], references: [id], onDelete: Cascade)
+  targetProfile Profile @relation("TargetProfileSwipes", fields: [targetProfileId], references: [id], onDelete: Cascade)
+
+  @@unique([swiperId, targetProfileId])
+  @@index([swiperId])
+  @@index([targetProfileId, action])
+}
+
+model Match {
+  id        String   @id @default(cuid())
+  userOneId String
+  userTwoId String
+  createdAt DateTime @default(now())
+
+  userOne User @relation("MatchUserOne", fields: [userOneId], references: [id], onDelete: Cascade)
+  userTwo User @relation("MatchUserTwo", fields: [userTwoId], references: [id], onDelete: Cascade)
+  messages Message[]
+
+  @@unique([userOneId, userTwoId])
+  @@index([userOneId])
+  @@index([userTwoId])
+}
+
+model Message {
+  id        String    @id @default(cuid())
+  matchId   String
+  senderId  String
+  body      String
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  match  Match @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  sender User  @relation("MessagesSent", fields: [senderId], references: [id], onDelete: Cascade)
+
+  @@index([matchId, createdAt])
+}
+
+model Block {
+  id              String   @id @default(cuid())
+  blockerId       String
+  targetProfileId String
+  createdAt       DateTime @default(now())
+
+  blocker       User    @relation("UserBlocks", fields: [blockerId], references: [id], onDelete: Cascade)
+  targetProfile Profile @relation("ProfileBlocks", fields: [targetProfileId], references: [id], onDelete: Cascade)
+
+  @@unique([blockerId, targetProfileId])
+  @@index([blockerId])
+}
+
+model Report {
+  id              String       @id @default(cuid())
+  reporterId      String
+  targetProfileId String
+  reason          ReportReason
+  details         String?
+  createdAt       DateTime     @default(now())
+
+  reporter      User    @relation("UserReports", fields: [reporterId], references: [id], onDelete: Cascade)
+  targetProfile Profile @relation("ProfileReports", fields: [targetProfileId], references: [id], onDelete: Cascade)
+
+  @@index([targetProfileId])
+}

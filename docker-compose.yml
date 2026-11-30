@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: coy_discover_db
+    environment:
+      POSTGRES_USER: coy_user
+      POSTGRES_PASSWORD: coy_password
+      POSTGRES_DB: coy_discover
+    volumes:
+      - coy_pgdata:/var/lib/postgresql/data
+    ports:
+      - '5432:5432'
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U coy_user -d coy_discover']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+volumes:
+  coy_pgdata:
+    driver: local

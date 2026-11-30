@@ -1,0 +1,110 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master, develop]
+  pull_request:
+    branches: [main, master]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: '22'
+  CORS_ORIGIN: http://localhost:3000
+  DATABASE_URL: postgresql://coy_user:coy_password@localhost:5432/coy_discover?schema=public
+  TEST_DATABASE_URL: postgresql://coy_user:coy_password@localhost:5432/coy_discover_test?schema=public
+
+jobs:
+  lint-typecheck:
+    name: Lint & Type Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run typecheck
+
+  backend-tests:
+    name: Backend Tests (PostgreSQL)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: coy_user
+          POSTGRES_PASSWORD: coy_password
+          POSTGRES_DB: coy_discover
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: Create test database
+        run: psql -h localhost -U coy_user -d postgres -c "CREATE DATABASE coy_discover_test OWNER coy_user;"
+        env:
+          PGPASSWORD: coy_password
+      - name: Run migrations (main + test db)
+        run: |
+          npm run db:migrate
+          DATABASE_URL=$TEST_DATABASE_URL npm run db:migrate
+        env:
+          DATABASE_URL: ${{ env.DATABASE_URL }}
+          TEST_DATABASE_URL: ${{ env.TEST_DATABASE_URL }}
+      - name: Seed main database
+        run: npm run db:seed
+        env:
+          DATABASE_URL: ${{ env.DATABASE_URL }}
+      - name: Run backend unit + integration tests
+        run: npm run test:api
+        env:
+          DATABASE_URL: ${{ env.DATABASE_URL }}
+          TEST_DATABASE_URL: ${{ env.TEST_DATABASE_URL }}
+          NODE_ENV: test
+          DEMO_USER_ID: demo-user-001
+
+  frontend-tests:
+    name: Frontend Component Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - run: npm run test:web
+
+  build:
+    name: Production Build
+    runs-on: ubuntu-latest
+    needs: [lint-typecheck, backend-tests, frontend-tests]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: Generate Prisma client
+        run: npm run db:generate
+      - name: Build all packages
+        run: npm run build
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:4000/api/v1
+          NEXT_PUBLIC_DEMO_USER_NAME: Alex Mercer
+          DATABASE_URL: ${{ env.DATABASE_URL }}
