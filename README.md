@@ -34,7 +34,7 @@ You need **Node.js 20 or newer** and **PostgreSQL 15 or newer** (or Docker). Che
 ```bash
 # 1. Get the code and go into the folder
 git clone <https://github.com/preethiyadav6626/Coy-discover-1>
-cd coy-discover 1
+cd Coy-discover 1
 
 # 2. Install all dependencies
 npm install
